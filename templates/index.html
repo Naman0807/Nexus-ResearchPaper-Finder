@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Nexus Research Paper Finder | Academic Research Discovery</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: {
+							sans: ["Inter", "system-ui", "sans-serif"],
+							mono: ["JetBrains Mono", "monospace"],
+						},
+						colors: {
+							primary: "#0f172a",
+							secondary: "#1e293b",
+							accent: "#3b82f6",
+							"accent-hover": "#2563eb",
+							muted: "#475569",
+							subtle: "#f8fafc",
+							success: "#10b981",
+							warning: "#f59e0b",
+							info: "#06b6d4",
+							error: "#ef4444",
+						},
+						spacing: {
+							"18": "4.5rem",
+							"88": "22rem",
+						},
+						animation: {
+							"fade-in": "fadeIn 0.6s ease-out",
+							"pulse-slow": "pulse 2s ease-in-out infinite",
+						},
+						keyframes: {
+							fadeIn: {
+								"0%": {
+									opacity: "0",
+									transform: "translateY(10px)",
+								},
+								"100%": {
+									opacity: "1",
+									transform: "translateY(0)",
+								},
+							},
+							pulse: {
+								"0%, 100%": {
+									opacity: "1",
+								},
+								"50%": {
+									opacity: "0.5",
+								},
+							},
+						},
+					},
+				},
+			};
+		</script>
+	</head>
+	<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen text-slate-900 font-sans">
+		<div class="min-h-screen flex flex-col">
+			<!-- Header -->
+			<header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-xl">
+				<div class="max-w-6xl mx-auto px-4 md:px-8 py-8 md:py-12">
+					<div
+						class="flex flex-col md:flex-row items-center justify-between gap-6"
+					>
+						<div class="flex items-center gap-3">
+							<div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm">
+								<svg
+									class="w-8 h-8 md:w-10 md:h-10"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+									/>
+								</svg>
+							</div>
+							<div>
+								<h1 class="text-3xl md:text-4xl font-bold tracking-tight">
+									Nexus Research
+								</h1>
+								<p class="text-sm md:text-base opacity-80 mt-1">
+									Academic Research Discovery Platform
+								</p>
+							</div>
+						</div>
+						<div class="flex items-center gap-6 text-sm">
+							<div class="flex items-center gap-2">
+								<div
+									class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
+								></div>
+								<span class="opacity-80">Live arXiv Access</span>
+							</div>
+							<div class="flex items-center gap-2">
+								<svg
+									class="w-4 h-4"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M13 10V3L4 14h7v7l9-11h-7z"
+									/>
+								</svg>
+								<span class="opacity-80">AI-Powered</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<!-- Main Content -->
+			<main class="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8">
+				<div
+					class="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden border border-white/20 animate-fade-in"
+				>
+					<!-- Search Section -->
+					<section class="bg-slate-50 p-6 md:p-8 border-b border-slate-200">
+						<div class="mb-8 text-center">
+							<h2 class="text-3xl font-bold text-slate-900 mb-3 tracking-tight">
+								Discover Research Papers
+							</h2>
+							<p class="text-slate-600 text-lg max-w-2xl mx-auto">
+								Search thousands of academic papers from arXiv with AI-powered
+								insights
+							</p>
+						</div>
+						<form
+							id="searchForm"
+							class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-end"
+						>
+							<div class="flex-1 min-w-80">
+								<label
+									for="query"
+									class="block text-sm font-semibold text-slate-700 mb-2"
+									>Research Topic or Keywords</label
+								>
+								<div class="relative group">
+									<svg
+										class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+										/>
+									</svg>
+									<input
+										type="text"
+										id="query"
+										class="w-full pl-12 pr-4 py-4 border-2 border-slate-300 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all duration-300 text-base shadow-sm focus:shadow-md"
+										placeholder="e.g., machine learning, quantum computing, COVID-19..."
+										required
+									/>
+								</div>
+							</div>
+							<div class="min-w-44">
+								<label
+									for="num_papers"
+									class="block text-sm font-semibold text-slate-700 mb-2"
+									>Results</label
+								>
+								<select
+									id="num_papers"
+									class="w-full px-4 py-4 border-2 border-slate-300 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all duration-300 text-base shadow-sm focus:shadow-md"
+								>
+									<option value="5">5 papers</option>
+									<option value="10" selected>10 papers</option>
+									<option value="15">15 papers</option>
+								</select>
+							</div>
+							<div class="min-w-44">
+								<label
+									for="sort_by"
+									class="block text-sm font-semibold text-slate-700 mb-2"
+									>Sort Order</label
+								>
+								<select
+									id="sort_by"
+									class="w-full px-4 py-4 border-2 border-slate-300 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all duration-300 text-base shadow-sm focus:shadow-md"
+								>
+									<option value="submittedDate" selected>Most Recent</option>
+									<option value="relevance">Relevance</option>
+								</select>
+							</div>
+							<button
+								type="submit"
+								id="searchBtn"
+								class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3 min-w-48 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+								<svg
+									class="w-5 h-5"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M13 7l5 5m0 0l-5 5m5-5H6"
+									/>
+								</svg>
+								Search
+							</button>
+						</form>
+
+						<!-- Quick Search Tags -->
+						<div class="mt-8 flex flex-wrap items-center gap-3">
+							<span class="text-sm font-semibold text-slate-600">Popular searches:</span>
+							<button
+								onclick="quickSearch('machine learning')"
+								class="px-4 py-2 bg-white border border-slate-300 rounded-full text-sm font-medium text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 shadow-sm hover:shadow-md"
+							>
+								Machine Learning
+							</button>
+							<button
+								onclick="quickSearch('quantum computing')"
+								class="px-4 py-2 bg-white border border-slate-300 rounded-full text-sm font-medium text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 shadow-sm hover:shadow-md"
+							>
+								Quantum Computing
+							</button>
+							<button
+								onclick="quickSearch('neural networks')"
+								class="px-4 py-2 bg-white border border-slate-300 rounded-full text-sm font-medium text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 shadow-sm hover:shadow-md"
+							>
+								Neural Networks
+							</button>
+							<button
+								onclick="quickSearch('climate change')"
+								class="px-4 py-2 bg-white border border-slate-300 rounded-full text-sm font-medium text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 shadow-sm hover:shadow-md"
+							>
+								Climate Change
+							</button>
+						</div>
+					</section>
+
+					<!-- Results Section -->
+					<section id="resultsSection" class="p-8 md:p-12">
+						<div class="text-center py-20 text-slate-600">
+							<div class="flex flex-col items-center gap-8 mb-12">
+								<div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-6 rounded-2xl shadow-lg">
+									<svg
+										class="w-16 h-16 text-blue-600"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+										/>
+									</svg>
+								</div>
+								<div class="text-center max-w-lg">
+									<h3 class="text-3xl font-bold text-slate-900 mb-4">
+										Start Your Research Journey
+									</h3>
+									<p class="text-lg text-slate-600 leading-relaxed">
+										Enter keywords or a topic to find relevant research papers
+										from the last 3-5 months
+									</p>
+								</div>
+							</div>
+							<div
+								class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-4xl mx-auto"
+							>
+								<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg hover:shadow-xl transition-shadow">
+									<div class="text-3xl font-bold text-blue-600 mb-2">2M+</div>
+									<div class="text-slate-600 font-medium">Research Papers</div>
+								</div>
+								<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg hover:shadow-xl transition-shadow">
+									<div class="text-3xl font-bold text-blue-600 mb-2">AI</div>
+									<div class="text-slate-600 font-medium">Powered Analysis</div>
+								</div>
+								<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg hover:shadow-xl transition-shadow">
+									<div class="text-3xl font-bold text-blue-600 mb-2">Live</div>
+									<div class="text-slate-600 font-medium">Real-time Updates</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</main>
+
+			<script>
+				const searchForm = document.getElementById("searchForm");
+				const searchBtn = document.getElementById("searchBtn");
+				const resultsSection = document.getElementById("resultsSection");
+
+				searchForm.addEventListener("submit", async (e) => {
+					e.preventDefault();
+
+					const query = document.getElementById("query").value;
+					const num_papers = document.getElementById("num_papers").value;
+					const sort_by = document.getElementById("sort_by").value;
+
+					// Show loading state
+					searchBtn.disabled = true;
+					searchBtn.innerHTML = `
+                <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                Searching...
+            `;
+					resultsSection.innerHTML = `
+                <div class="text-center py-20 text-slate-600 animate-fade-in">
+                    <div class="relative inline-flex items-center justify-center mb-8">
+                        <div class="w-16 h-16 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="animate-pulse-slow">
+                                <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-4">Searching Academic Papers</h3>
+                    <p class="text-lg text-slate-600 mb-4">Analyzing <span class="font-mono bg-blue-50 px-3 py-1 rounded-lg text-blue-600 font-semibold">${escapeHtml(query)}</span> on arXiv</p>
+                    <div class="flex justify-center gap-3 mt-8">
+                        <div class="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+                        <div class="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+                        <div class="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+                    </div>
+                </div>
+            `;
+
+					try {
+						const response = await fetch(
+							`/search?query=${encodeURIComponent(query)}&num_papers=${num_papers}&sort_by=${sort_by}`,
+						);
+						const data = await response.json();
+
+						if (data.error) {
+							throw new Error(data.error);
+						}
+
+						displayResults(data);
+					} catch (error) {
+						resultsSection.innerHTML = `
+                    <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-8 rounded-xl mb-6 animate-fade-in shadow-lg">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-red-100 p-3 rounded-xl">
+                                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-red-800">Search Error</h3>
+                                <p class="text-red-600 mt-2">${error.message}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+					} finally {
+						searchBtn.disabled = false;
+						searchBtn.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Search Papers
+                `;
+					}
+				});
+
+				function displayResults(data) {
+						if (data.papers.length === 0) {
+						resultsSection.innerHTML = `
+                    <div class="text-center py-20 text-slate-600">
+                        <div class="flex flex-col items-center gap-6 mb-8">
+                            <div class="bg-slate-100 p-6 rounded-2xl">
+                                <svg class="w-16 h-16 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="text-3xl font-bold text-slate-900 mb-3">No Papers Found</h3>
+                                <p class="text-lg text-slate-600">Try different keywords or adjust your search criteria</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+						return;
+					}
+
+					let html = `
+                <div class="mb-10 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="bg-white p-3 rounded-xl shadow-sm">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900">
+                                Found ${data.count} papers for "${data.query}"
+                            </h2>
+                            <p class="text-slate-600 mt-1">Showing papers from the last 3-5 months</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+					data.papers.forEach((paper, index) => {
+						html += `
+                    <div class="group bg-white border border-slate-200 rounded-2xl p-8 mb-8 animate-fade-in hover:shadow-2xl hover:-translate-y-2 transition-all duration-300" id="paper-${index}">
+                        <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-6 mb-6">
+                            <h3 class="text-2xl font-bold text-slate-900 leading-tight lg:pr-4">${escapeHtml(paper.title)}</h3>
+                            <div class="flex items-center gap-3 text-sm font-mono bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                ${paper.arxiv_id}
+                            </div>
+                        </div>
+                        <div class="text-slate-700 mb-6 text-lg font-medium">
+                            <span class="text-slate-500 font-semibold">Authors:</span> ${paper.authors.slice(0, 5).join(", ")}${paper.authors.length > 5 ? ` <span class="text-blue-600 font-medium">+${paper.authors.length - 5} more</span>` : ""}
+                        </div>
+                        <div class="text-slate-600 leading-relaxed mb-8 text-lg">
+                            <span class="text-slate-700 font-semibold">Abstract:</span> ${escapeHtml(paper.abstract.substring(0, 300))}${paper.abstract.length > 300 ? "..." : ""}
+                        </div>
+                        <div class="flex flex-wrap gap-6 items-center text-slate-600 mb-8">
+                            <span class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+                                <div class="bg-slate-200 p-2 rounded-lg">
+                                    <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">Published</div>
+                                    <div class="font-medium">${paper.published}</div>
+                                </div>
+                            </span>
+                            <a href="${paper.link}" target="_blank" class="flex items-center gap-3 bg-blue-50 px-4 py-2 rounded-xl border border-blue-200 text-blue-600 hover:bg-blue-100 hover:text-blue-700 font-semibold transition-all duration-200">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                                <span>View on arXiv</span>
+                            </a>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button 
+                                class="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-3 text-lg shadow-md"
+                                onclick="analyzePaper(${index}, 'summary')"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                AI Summary
+                            </button>
+                            <button 
+                                class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-3 text-lg shadow-md"
+                                onclick="analyzePaper(${index}, 'insights')"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                Key Insights
+                            </button>
+                            <button 
+                                class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-3 text-lg shadow-md"
+                                onclick="findRelated(${index})"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                                </svg>
+                                Related Papers
+                            </button>
+                        </div>
+                        <div id="analysis-${index}" class="mt-8"></div>
+                    </div>
+                `;
+					});
+
+					resultsSection.innerHTML = html;
+				}
+
+				async function analyzePaper(paperIndex, analysisType) {
+					const analysisDiv = document.getElementById(`analysis-${paperIndex}`);
+					const paperCard = document.getElementById(`paper-${paperIndex}`);
+
+					// Get paper data
+					const papers = await getCurrentPapers();
+					const paper = papers[paperIndex];
+
+					// Show loading
+					analysisDiv.innerHTML = `
+                <div class="text-center py-8 text-muted animate-fade-in">
+                    <div class="inline-flex items-center gap-3 mb-4">
+                        <div class="animate-spin w-8 h-8 border-3 border-slate-200 border-t-accent rounded-full"></div>
+                        <div class="animate-pulse-slow">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="font-medium">Analyzing paper with AI...</p>
+                    <p class="text-sm text-muted mt-1">Generating ${analysisType}</p>
+                </div>
+            `;
+
+					try {
+						const response = await fetch(
+							`/analyze?paper=${encodeURIComponent(JSON.stringify(paper))}&type=${analysisType}`,
+						);
+						const result = await response.json();
+
+						if (result.error) {
+							throw new Error(result.error);
+						}
+
+						const title =
+							analysisType === "summary" ? "Summary" : "Key Insights";
+						const icon =
+							analysisType === "summary"
+								? '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>'
+								: '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>';
+
+						analysisDiv.innerHTML = `
+                    <div class="bg-slate-50 p-5 rounded-lg border-l-4 border-indigo-600">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-3 flex items-center">
+                            ${icon}
+                            ${title}
+                        </h4>
+                        <div class="text-slate-700 leading-relaxed whitespace-pre-wrap">${escapeHtml(result.content)}</div>
+                    </div>
+                `;
+					} catch (error) {
+						analysisDiv.innerHTML = `
+                    <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg animate-fade-in">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-semibold">Error:</span> ${error.message}
+                        </div>
+                    </div>
+                `;
+					}
+				}
+
+				async function findRelated(paperIndex) {
+					const analysisDiv = document.getElementById(`analysis-${paperIndex}`);
+
+					// Get current papers
+					const papers = await getCurrentPapers();
+					const paper = papers[paperIndex];
+
+					// Show loading
+					analysisDiv.innerHTML = `
+                <div class="text-center py-8 text-slate-500">
+                    <div class="animate-spin w-8 h-8 border-3 border-slate-200 border-t-indigo-600 rounded-full mx-auto mb-3"></div>
+                    <p>Finding related papers...</p>
+                </div>
+            `;
+
+					try {
+						const response = await fetch(
+							`/related?paper=${encodeURIComponent(JSON.stringify(paper))}`,
+						);
+						const result = await response.json();
+
+						if (result.error) {
+							throw new Error(result.error);
+						}
+
+						let html = `
+                    <div class="mt-6">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                            </svg>
+                            Related Papers (Last 3-5 Months)
+                        </h4>
+                `;
+
+						if (result.related_papers.length === 0) {
+							html += '<p class="text-slate-500">No related papers found.</p>';
+						} else {
+							result.related_papers.forEach((relatedPaper) => {
+								html += `
+                            <div class="bg-white border border-slate-200 rounded-lg p-4 mb-3">
+                                <div class="font-semibold text-slate-900 mb-2">${escapeHtml(relatedPaper.title)}</div>
+                                <div class="text-sm text-slate-500 flex flex-wrap items-center gap-3">
+                                    <span class="flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                        <span>${relatedPaper.published}</span>
+                                    </span>
+                                    <span class="flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                        </svg>
+                                        <span>${relatedPaper.arxiv_id}</span>
+                                    </span>
+                                    <a href="${relatedPaper.link}" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-semibold transition-colors duration-200 flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                        </svg>
+                                        View on arXiv
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+							});
+						}
+
+						html += "</div>";
+						analysisDiv.innerHTML = html;
+					} catch (error) {
+						analysisDiv.innerHTML = `
+                    <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg animate-fade-in">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-semibold">Error:</span> ${error.message}
+                        </div>
+                    </div>
+                `;
+					}
+				}
+
+				async function getCurrentPapers() {
+					const query = document.getElementById("query").value;
+					const num_papers = document.getElementById("num_papers").value;
+					const sort_by = document.getElementById("sort_by").value;
+
+					const response = await fetch(
+						`/search?query=${encodeURIComponent(query)}&num_papers=${num_papers}&sort_by=${sort_by}`,
+					);
+					return (await response.json()).papers;
+				}
+
+				function escapeHtml(text) {
+					const div = document.createElement("div");
+					div.textContent = text;
+					return div.innerHTML;
+				}
+				// Quick search function
+				function quickSearch(query) {
+					document.getElementById("query").value = query;
+					document
+						.getElementById("searchForm")
+						.dispatchEvent(new Event("submit"));
+				}
+			</script>
+
+			<!-- Footer -->
+			<footer class="bg-secondary text-white mt-16">
+				<div class="max-w-6xl mx-auto px-4 md:px-8 py-8">
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+						<div>
+							<div class="flex items-center gap-3 mb-4">
+								<div class="bg-white/10 p-2 rounded-lg">
+									<svg
+										class="w-6 h-6"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+										/>
+									</svg>
+								</div>
+								<h3 class="text-lg font-semibold">Nexus Research</h3>
+							</div>
+							<p class="text-sm opacity-80">
+								Advanced academic research discovery platform powered by
+								artificial intelligence.
+							</p>
+						</div>
+
+						<div>
+							<h4 class="text-lg font-semibold mb-4">Features</h4>
+							<ul class="space-y-2 text-sm opacity-80">
+								<li>• Real-time arXiv access</li>
+								<li>• AI-powered paper analysis</li>
+								<li>• Smart search algorithms</li>
+								<li>• Related paper discovery</li>
+							</ul>
+						</div>
+
+						<div>
+							<h4 class="text-lg font-semibold mb-4">Technology</h4>
+							<ul class="space-y-2 text-sm opacity-80">
+								<li>• Advanced NLP models</li>
+								<li>• Semantic search</li>
+								<li>• Citation analysis</li>
+								<li>• Research trend tracking</li>
+							</ul>
+						</div>
+					</div>
+
+					<div
+						class="border-t border-white/20 mt-8 pt-8 text-center text-sm opacity-80"
+					>
+						<p>&copy; Nexus Research. Built for the academic community.</p>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>
